@@ -46,7 +46,7 @@ set -o pipefail
 - 磁盘: `/` 仅剩 16G；`/data` 可用约 14T
 
 ### 4) 推荐后续执行路径
-1. 工作目录使用 `/data/pinn_camwa_sakana`。
+1. 工作目录使用独立的高容量项目目录。
 2. Stage C 在 `/data` 上创建 Python 3.11 conda 环境，避免继续消耗 `/`。
 3. PyTorch 优先采用官方 wheel/conda 二进制包，先保证训练链路跑通。
 4. `nvcc` 非阻塞项；仅在需要编译 CUDA 扩展时再安装 toolkit。
@@ -62,10 +62,10 @@ nvidia-smi && python -c "import sys; print(sys.version)"
 - 仅执行环境与依赖配置，不实现 PDE/模型/训练逻辑。
 
 ### 1) 推荐主路径（conda）
-- 环境前缀: `/data/pinn_camwa_sakana/.conda/envs/pinn311`
+- 环境前缀: project-local `pinn311` environment
 - 创建/更新命令:
 ```bash
-cd /data/pinn_camwa_sakana
+cd <project-root>
 ./environment/setup_remote.sh
 ```
 
@@ -77,9 +77,9 @@ cd /data/pinn_camwa_sakana
 
 ### 3) 手动验证命令（实测通过）
 ```bash
-cd /data/pinn_camwa_sakana
+cd <project-root>
 source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate /data/pinn_camwa_sakana/.conda/envs/pinn311
+conda activate <project-env-prefix>
 python --version
 pip --version
 python -c "import torch; print(torch.__version__)"
@@ -105,9 +105,9 @@ conda deactivate
 
 ### 1) 激活环境
 ```bash
-cd /data/pinn_camwa_sakana
+cd <project-root>
 source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate /data/pinn_camwa_sakana/.conda/envs/pinn311
+conda activate <project-env-prefix>
 ```
 
 ### 2) 训练
@@ -142,9 +142,9 @@ cat "$RUN_DIR/metrics.json"
 
 ### 1) 运行 residual
 ```bash
-cd /data/pinn_camwa_sakana
+cd <project-root>
 source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate /data/pinn_camwa_sakana/.conda/envs/pinn311
+conda activate <project-env-prefix>
 python -m src.train --config configs/ablation_residual.yaml
 python -m src.eval --config configs/ablation_residual.yaml --run_dir experiments/runs/poisson_residual_smoke
 python -m src.plot --config configs/ablation_residual.yaml --run_dir experiments/runs/poisson_residual_smoke
@@ -174,7 +174,7 @@ done
 
 ### 1) 一键 sanity
 ```bash
-cd /data/pinn_camwa_sakana
+cd <project-root>
 bash scripts/sanity_check.sh
 ```
 
@@ -243,15 +243,15 @@ bash scripts/make_paper_assets.sh
 ### 3) 结果分层说明
 1. smoke 级: `poisson_uniform_sanity`、`burgers_uniform_smoke`、`helmholtz_uniform_smoke`。
 2. 相对可比（当前仅 Poisson）: `poisson_{uniform,residual,hybrid_rb}_smoke_seed42/43/44`。
-3. 文稿规则: 所有自动生成叙述保持 draft，不可提前写确定性结论。
+3. 文稿规则: 早期叙述不得提前写确定性结论。
 
 ## Stage M: Tier 1 Burgers formal auxiliary comparison (completed)
 
 ### 1) Burgers 3x3 run commands
 ```bash
-cd /data/pinn_camwa_sakana
+cd <project-root>
 source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate /data/pinn_camwa_sakana/.conda/envs/pinn311
+conda activate <project-env-prefix>
 
 bash scripts/run_multiseed.sh configs/burgers_ablation_uniform.yaml "42 43 44" burgers_uniform_main
 bash scripts/run_multiseed.sh configs/burgers_ablation_residual.yaml "42 43 44" burgers_residual_main
@@ -260,7 +260,7 @@ bash scripts/run_multiseed.sh configs/burgers_ablation_hybrid.yaml "42 43 44" bu
 
 ### 2) Tier 1 mandatory checks
 ```bash
-cd /data/pinn_camwa_sakana
+cd <project-root>
 for d in burgers_uniform_main_seed42 burgers_uniform_main_seed43 burgers_uniform_main_seed44 \
          burgers_residual_main_seed42 burgers_residual_main_seed43 burgers_residual_main_seed44 \
          burgers_hybrid_main_seed42 burgers_hybrid_main_seed43 burgers_hybrid_main_seed44; do
@@ -290,7 +290,7 @@ PY
 
 ### 1) Single-seed gate precheck
 ```bash
-cd /data/pinn_camwa_sakana
+cd <project-root>
 bash scripts/run_single.sh configs/helmholtz_ablation_uniform.yaml helmholtz_uniform_precheck_s42 42
 bash scripts/run_single.sh configs/helmholtz_ablation_residual.yaml helmholtz_residual_precheck_s42 42
 bash scripts/run_single.sh configs/helmholtz_ablation_hybrid.yaml helmholtz_hybrid_precheck_s42 42

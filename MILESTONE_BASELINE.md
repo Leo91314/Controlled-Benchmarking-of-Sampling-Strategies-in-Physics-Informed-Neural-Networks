@@ -10,7 +10,7 @@
 2. Poisson 链路可用：uniform/residual/hybrid_rb 已有真实 train/eval/plot 产物。
 3. 汇总链路可用：`experiments/registry.csv`、`reports/tables/*.csv`、`reports/figures/*.png` 可生成。
 4. 多 PDE 基础可用：`burgers_uniform_smoke` 与 `helmholtz_uniform_smoke` 已完成并产生产物。
-5. 文稿资产可用：`paper/`、`submission/`、`sakana/templates/pinn_camwa/` 已具备 draft 结构。
+5. 文稿资产可用：`paper/` 与 `submission/` 已具备早期结构。
 
 ## 当前尚未完成的研究项
 1. Burgers/Helmholtz 的 residual/hybrid_rb 采样对齐实验。

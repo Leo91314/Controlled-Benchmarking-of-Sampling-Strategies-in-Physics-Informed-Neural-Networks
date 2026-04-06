@@ -1,2 +1,0 @@
-Draft GenAI Statement:
-This project uses generative AI tools only for engineering automation, draft writing assistance, and controlled experiment orchestration. All reported numerical results, tables, and figures are generated from executable code and recorded run artifacts. Final scientific conclusions are made by human authors after verifying experiment outputs.

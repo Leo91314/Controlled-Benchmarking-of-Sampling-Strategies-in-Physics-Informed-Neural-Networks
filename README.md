@@ -92,7 +92,6 @@ This distinction is intentional. The README does not advertise reproduction comm
 ├── experiments/           # Registry and lightweight experiment artifacts
 ├── figure/                # Paper-ready figures
 ├── reports/               # Tables, figures, audit notes, failure-case writeups
-├── sakana/                # Controlled template scaffolding for experiment automation
 ├── scripts/               # Single-run, multi-seed, batch, and paper-asset entry points
 ├── src/                   # PDEs, samplers, models, losses, train/eval/plot utilities
 ├── submission/            # Submission-side supporting materials

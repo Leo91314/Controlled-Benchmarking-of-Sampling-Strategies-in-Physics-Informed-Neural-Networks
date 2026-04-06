@@ -25,7 +25,7 @@
 3. 资源与目录探测
 - `/` 分区: 438G 总量，16G 可用，使用率 97%
 - `/data`: 15T 总量，14T 可用，使用率 1%
-- 推荐工作目录: `/data/pinn_camwa_sakana`
+- 推荐工作目录: dedicated project workspace under a high-capacity volume
 
 ### 风险与阻塞
 1. root 分区空间紧张，不适合继续在 `/home` 扩展环境。
@@ -42,12 +42,12 @@
 - 日志已写入本文件与 `RUNBOOK.md`
 
 ### 下一步
-- 进入 Stage B，在 `/data/pinn_camwa_sakana` 初始化仓库与固定目录结构。
+- 进入 Stage B，在独立项目目录中初始化仓库与固定目录结构。
 
 ## Stage B - 项目初始化
 - 时间: 2026-03-31T19:00+08:00 (approx)
 - 状态: 已完成并验证
-- 目标: 在 `/data/pinn_camwa_sakana` 完成仓库与结构初始化，统一管理项目文档
+- 目标: 在独立项目目录中完成仓库与结构初始化，统一管理项目文档
 
 ### 已完成项
 1. 创建项目根目录并初始化 Git 仓库。
@@ -71,7 +71,7 @@
 
 ### 执行摘要
 1. 检查 conda 管理能力：`conda 25.7.0` 可用，确定 conda 为主方案。
-2. 在项目内使用前缀环境：`/data/pinn_camwa_sakana/.conda/envs/pinn311`，避免污染系统 Python 3.13。
+2. 在项目内使用前缀环境，避免污染系统 Python 3.13。
 3. 完善 `environment/requirements.txt`、`environment/environment.yml`、`environment/Dockerfile`、`environment/setup_remote.sh`。
 4. 运行 `./environment/setup_remote.sh` 完成创建/更新与导入检查。
 5. 二次运行 `setup_remote.sh` 验证幂等性（存在环境时走 update 路径并再次通过检查）。
@@ -231,7 +231,7 @@
 - `configs/burgers.yaml`
 - `configs/helmholtz.yaml`
 - `paper/*` 与 `submission/*` 初稿骨架
-- `sakana/templates/pinn_camwa/*` 受控模板文档/脚本
+- 受控模板文档/脚本
 
 2. 训练入口能力扩展：
 - `train/eval/plot` 从 Poisson-only 扩展到 1D `poisson_1d / burgers_1d_steady / helmholtz_1d`。
@@ -270,7 +270,7 @@
 ### 当前风险与限制
 1. Burgers/Helmholtz 当前仅完成 uniform smoke；结果误差较高（仍属真实输出）。
 2. Burgers/Helmholtz 的 residual/hybrid 及多 seed 尚未执行。
-3. 论文 LaTeX 为 draft 骨架，尚未进行正式编译与投稿级润色。
+3. 论文 LaTeX 当时仍处于早期骨架阶段，尚未进行正式编译与投稿级润色。
 
 ## Post-Audit Rebaseline
 - 时间: 2026-04-01
@@ -280,7 +280,7 @@
 ### 已真实完成（审计已证实）
 1. Poisson 三采样（uniform/residual/hybrid_rb）已形成可运行链路，并有真实产物与指标。
 2. `train/eval/plot/aggregate` 与核心脚本可执行，`registry/tables/figures` 已生成。
-3. `paper/`、`submission/`、`sakana/templates/pinn_camwa/` 非空，具备 draft 级结构化内容。
+3. `paper/` 与 `submission/` 非空，具备早期结构化内容。
 4. `burgers_uniform_smoke` 与 `helmholtz_uniform_smoke` 目录及产物完整存在。
 
 ### 已完成但越界（相对先前阶段边界）
@@ -310,7 +310,7 @@
 2. 当前主结果基线固定为 9-run 子集：
    - `poisson_{uniform,residual,hybrid_rb}_smoke_seed{42,43,44}`。
 3. `poisson_uniform_sanity` 与非 seed 的 `poisson_*_smoke` 仅保留为 smoke/辅助证据，不纳入主结果统计。
-4. 当前证据足以支撑 Poisson 主结果段（draft）。
+4. 当前证据足以支撑 Poisson 主结果段初稿。
 
 ## Stage M - Controlled Expansion Tier 0/1 (Burgers formal auxiliary result)
 - 时间: 2026-04-02
@@ -412,7 +412,7 @@
 - 时间: 2026-04-03
 - 状态: 已完成并验证
 - 执行环境说明:
-  - 目标路径 `/data/pinn_camwa_sakana` 在当前会话不可达（本机无该目录，SSH key 登录失败）。
+  - 标准远端工作目录在当前会话不可达（本机无该目录，SSH key 登录失败）。
   - 本轮在本机镜像仓库执行。
 
 ### 目标

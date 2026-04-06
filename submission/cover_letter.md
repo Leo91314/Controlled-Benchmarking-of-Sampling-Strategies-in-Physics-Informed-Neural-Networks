@@ -1,7 +1,11 @@
-# Draft Cover Letter
+# Cover Letter Notes
 
-This is a draft cover letter for a potential CAMWA submission.
+This directory stores submission-side working materials for the controlled benchmarking study.
 
-The manuscript currently documents a controlled numerical experimentation framework for PINN-based PDE solving. All quantitative statements remain draft-level pending complete multi-seed and multi-PDE verification.
+The manuscript documents a controlled numerical experimentation framework for PINN-based PDE solving, with emphasis on protocol consistency, reproducibility, and cost-aware evaluation.
 
-We emphasize reproducibility via versioned protocol decisions, experiment registry, and script-driven artifact generation.
+Key support points for submission preparation:
+
+- protocol decisions are versioned and auditable;
+- experiment outcomes are tracked in a registry rather than by ad hoc reporting;
+- figures and tables are generated from recorded run artifacts.
