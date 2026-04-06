@@ -1,0 +1,11 @@
+pde:
+  name: heat2d_plate
+
+sampler:
+  name: residual
+  n_candidates_factor: 8.0
+  residual_temperature: 1.0
+  mix_uniform: 0.1
+
+run:
+  run_name: heat2d_plate_residual_formal

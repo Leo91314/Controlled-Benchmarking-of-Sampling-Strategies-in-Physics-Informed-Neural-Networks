@@ -1,0 +1,51 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+*.egg-info/
+.venv/
+venv/
+.conda/
+.venv-py311/
+
+# Build and tool caches
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# OS / editor junk
+.DS_Store
+._*
+.vscode/
+.idea/
+
+# Logs and latex residue
+*.log
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+
+# Binary checkpoints
+*.pt
+*.pth
+
+# Runtime-heavy experiment outputs
+experiments/runs/
+experiments/logs/
+experiments/summaries/
+
+# Keep audit-facing lightweight artifacts
+!experiments/
+!experiments/registry.csv
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+
+# Local manuscript build directories if reintroduced later
+paper/

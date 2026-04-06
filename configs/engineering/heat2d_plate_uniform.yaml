@@ -1,0 +1,8 @@
+pde:
+  name: heat2d_plate
+
+sampler:
+  name: uniform
+
+run:
+  run_name: heat2d_plate_uniform_formal

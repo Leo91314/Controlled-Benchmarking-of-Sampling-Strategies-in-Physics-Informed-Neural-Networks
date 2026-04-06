@@ -1,0 +1,12 @@
+pde:
+  name: poisson_1d
+  domain: [0.0, 1.0]
+
+sampler:
+  name: uniform
+
+run:
+  run_name: poisson_uniform_smoke
+
+train:
+  epochs: 400

@@ -1,0 +1,4 @@
+Draft highlights (to be finalized after full multi-seed verification):
+1. Controlled and auditable PINN experiment pipeline for PDE sampling studies.
+2. Real train/eval/plot outputs with automatic registry and report asset generation.
+3. Direct comparison framework for uniform, residual, and hybrid residual-boundary sampling.

@@ -1,0 +1,13 @@
+pde:
+  name: burgers_1d_steady
+  domain: [-1.0, 1.0]
+  nu: 0.001
+
+sampler:
+  name: uniform
+
+run:
+  run_name: burgers_hardconv_uniform
+
+train:
+  epochs: 400

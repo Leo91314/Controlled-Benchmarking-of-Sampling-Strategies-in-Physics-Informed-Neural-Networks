@@ -1,0 +1,37 @@
+run:
+  base_dir: experiments/runs
+  device: cuda
+
+artifacts:
+  checkpoint: model.pt
+
+model:
+  input_dim: 2
+  output_dim: 1
+  width: 96
+  depth: 4
+  activation: tanh
+
+train:
+  epochs: 600
+  learning_rate: 0.001
+  n_interior: 256
+  n_boundary: 128
+  lambda_boundary: 20.0
+  log_every: 100
+
+eval:
+  n_eval_points: 81
+  boundary_eval_points_per_side: 64
+
+pde:
+  name: heat2d_plate
+  domain:
+    - [0.0, 1.0]
+    - [0.0, 1.0]
+  hotspot_center: [0.25, 0.75]
+  hotspot_beta: 24.0
+  hotspot_amplitude: 1.0
+  linear_x: 0.15
+  linear_y: 0.05
+  boundary_eval_points_per_side: 64

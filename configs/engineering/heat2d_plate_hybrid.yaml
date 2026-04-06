@@ -1,0 +1,13 @@
+pde:
+  name: heat2d_plate
+
+sampler:
+  name: hybrid_rb
+  n_candidates_factor: 8.0
+  residual_temperature: 1.0
+  mix_uniform: 0.1
+  boundary_fraction: 0.2
+  band_width_fraction: 0.08
+
+run:
+  run_name: heat2d_plate_hybrid_formal

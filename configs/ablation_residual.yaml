@@ -1,0 +1,15 @@
+pde:
+  name: poisson_1d
+  domain: [0.0, 1.0]
+
+sampler:
+  name: residual
+  n_candidates_factor: 6.0
+  residual_temperature: 1.0
+  mix_uniform: 0.1
+
+run:
+  run_name: poisson_residual_smoke
+
+train:
+  epochs: 400

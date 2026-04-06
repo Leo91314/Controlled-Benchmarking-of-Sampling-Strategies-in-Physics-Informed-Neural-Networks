@@ -1,0 +1,14 @@
+# Pip fallback dependency set for environments where conda solve/install is unavailable.
+# Primary Stage C path uses conda environment.yml.
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+torch==2.4.1
+torchvision==0.19.1
+torchaudio==2.4.1
+numpy==1.26.4
+scipy==1.12.0
+matplotlib==3.8.4
+pandas==2.2.2
+pyyaml==6.0.2
+tqdm==4.66.5
+scikit-learn==1.5.2

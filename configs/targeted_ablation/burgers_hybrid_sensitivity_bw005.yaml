@@ -1,0 +1,18 @@
+pde:
+  name: burgers_1d_steady
+  domain: [-1.0, 1.0]
+  nu: 0.01
+
+sampler:
+  name: hybrid_rb
+  n_candidates_factor: 6.0
+  residual_temperature: 1.0
+  mix_uniform: 0.1
+  boundary_fraction: 0.3
+  band_width_fraction: 0.05
+
+run:
+  run_name: burgers_hybrid_sensitivity_bw005_s42
+
+train:
+  epochs: 400

@@ -1,0 +1,17 @@
+pde:
+  name: poisson_1d
+  domain: [0.0, 1.0]
+
+sampler:
+  name: hybrid_rb
+  n_candidates_factor: 6.0
+  residual_temperature: 1.0
+  mix_uniform: 0.1
+  boundary_fraction: 0.1
+  band_width_fraction: 0.1
+
+run:
+  run_name: poisson_hybrid_ablation_bf10_s42
+
+train:
+  epochs: 400

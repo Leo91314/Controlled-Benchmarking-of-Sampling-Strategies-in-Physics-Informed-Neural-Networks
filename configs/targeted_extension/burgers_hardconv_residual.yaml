@@ -1,0 +1,16 @@
+pde:
+  name: burgers_1d_steady
+  domain: [-1.0, 1.0]
+  nu: 0.001
+
+sampler:
+  name: residual
+  n_candidates_factor: 6.0
+  residual_temperature: 1.0
+  mix_uniform: 0.1
+
+run:
+  run_name: burgers_hardconv_residual
+
+train:
+  epochs: 400

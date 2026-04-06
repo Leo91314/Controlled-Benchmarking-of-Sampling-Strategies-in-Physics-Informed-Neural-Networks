@@ -1,0 +1,13 @@
+pde:
+  name: helmholtz_1d
+  domain: [0.0, 1.0]
+  wave_number: 3.0
+
+sampler:
+  name: uniform
+
+run:
+  run_name: helmholtz_uniform_main
+
+train:
+  epochs: 400
