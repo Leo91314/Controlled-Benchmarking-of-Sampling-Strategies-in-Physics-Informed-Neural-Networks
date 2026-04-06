@@ -2,6 +2,12 @@
 
 This repository accompanies a controlled benchmarking study of sampling strategies for physics-informed neural networks (PINNs). The project compares `uniform`, `residual`, and `hybrid_rb` collocation rules under matched architectures, optimization settings, and training budgets. The emphasis is not on reporting a universally superior sampler, but on documenting when adaptive sampling helps, when it fails, and when its additional runtime is not justified.
 
+Repository URL:
+
+```text
+https://github.com/Leo91314/Controlled-Benchmarking-of-Sampling-Strategies-in-Physics-Informed-Neural-Networks
+```
+
 ## Project Overview
 
 The repository is organized around a reproducible experimental protocol for PINN benchmarking on canonical PDEs and selected engineering-style test cases. The core goals are:
@@ -112,6 +118,8 @@ For double-anonymous review, do not cite the personal GitHub profile URL directl
 ```text
 https://anonymous.4open.science/
 ```
+
+The public repository URL above is the source repository from which an anonymous mirror can be generated for review.
 
 ## License
 

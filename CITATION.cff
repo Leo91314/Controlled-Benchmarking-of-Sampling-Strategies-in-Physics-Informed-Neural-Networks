@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated manuscript."
+title: "Controlled Benchmarking of Sampling Strategies in Physics-Informed Neural Networks"
+type: software
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/Leo91314/Controlled-Benchmarking-of-Sampling-Strategies-in-Physics-Informed-Neural-Networks"
+url: "https://github.com/Leo91314/Controlled-Benchmarking-of-Sampling-Strategies-in-Physics-Informed-Neural-Networks"
+abstract: >-
+  Controlled benchmarking code and audit artifacts for comparing uniform,
+  residual-based, and boundary-aware PINN sampling strategies under matched
+  computational budgets.
+keywords:
+  - physics-informed neural networks
+  - PINN
+  - adaptive sampling
+  - residual sampling
+  - reproducible benchmarking
